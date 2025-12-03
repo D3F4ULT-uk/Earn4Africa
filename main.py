@@ -29,9 +29,9 @@ from telegram.ext import (
 # ----------------------
 # CONFIGURATION
 # ----------------------
-BOT_TOKEN = os.environ.get("7364597136:AAGW3UNBLb6_8772TbOwzchYbY32zPicHEs")
-CHANNEL_ID = int(os.environ.get("-1002593994217"))
-GROUP_ID = int(os.environ.get("-1002942243543"))
+BOT_TOKEN = "7364597136:AAGW3UNBLb6_8772TbOwzchYbY32zPicHEs"
+CHANNEL_ID = -1002593994217
+GROUP_ID = -1002942243543
 ADMINS = {7692060825}  # Replace with your Telegram ID(s)
 
 # Rewards in GH₵
