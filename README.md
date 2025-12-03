@@ -1,17 +1,46 @@
-# Earn4Africa Bot
+# Earn4Africa Telegram Bot
 
-Telegram bot for referral-based earning with GH₵ rewards.
+Earn4Africa is a Telegram bot that allows users to earn GH₵ by completing tasks and referring others.
+
+## Features
+
+- Users complete tasks (join a group and a channel) before earning.
+- Automatic task verification using Telegram's `get_chat_member`.
+- Users earn GH₵ 5 for completing tasks.
+- Referrers earn GH₵ 1 per successful referral.
+- Dashboard with balance, leaderboard, and help.
+- Withdraw functionality (minimum GH₵ 100).
+- Admin panel to view pending withdrawals.
 
 ## Setup
 
-1. No environment variables needed (BOT_TOKEN, CHANNEL_ID, GROUP_ID are in main.py)
+### Requirements
 
-2. Install dependencies:
+- Python 3.11+
+- Telegram Bot Token
+- Render account or any Python worker hosting
 
-3. Start bot:
+### Files
 
-## Features
-- Fully button-driven
-- Referral rewards (referee GH₵5, referrer GH₵1)
-- Withdrawals (GH₵)
-- Admin panel to view stats and pending withdrawals
+- `main.py` → main bot code  
+- `requirements.txt` → dependencies  
+- `start.sh` → start script (`python3 main.py`)  
+- `runtime.txt` → Python version (e.g., `python-3.11.16`)
+
+---
+
+## Installation (Local)
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/Earn4Africa.git
+cd Earn4Africa
+
+
+
+pip install -r requirements.txt
+
+
+
+python3 main.py

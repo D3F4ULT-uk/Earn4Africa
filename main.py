@@ -4,8 +4,8 @@ from telegram.ext import Updater, CommandHandler, CallbackQueryHandler, Callback
 
 # ---------------- BOT CONFIG ----------------
 BOT_TOKEN = "7364597136:AAGW3UNBLb6_8772TbOwzchYbY32zPicHEs"
-GROUP_LINK = "https://t.me/casharena001"
-CHANNEL_LINK = "https://t.me/memeareaboy"
+GROUP_ID = "https://t.me/casharena001"
+CHANNEL_ID = "https://t.me/memeareaboy"
 ADMIN_ID = 7692060825  # Replace with your Telegram ID
 MIN_WITHDRAW = 100
 
@@ -25,6 +25,33 @@ def give_referral_reward(referrer_id):
     if referrer_id in users:
         users[referrer_id]["balance"] += 1  # GH₵ 1 for successful referral
 
+def check_membership(bot, user_id):
+    """Check if the user has joined both group and channel"""
+    try:
+        group_member = bot.get_chat_member(GROUP_ID, user_id)
+        channel_member = bot.get_chat_member(CHANNEL_ID, user_id)
+        if group_member.status not in ["left", "kicked"] and channel_member.status not in ["left", "kicked"]:
+            return True
+    except:
+        return False
+    return False
+
+def get_task_buttons():
+    return [
+        [InlineKeyboardButton("1️⃣ Join Group", url=f"https://t.me/joinchat/{GROUP_ID}")],
+        [InlineKeyboardButton("2️⃣ Join Channel", url=f"https://t.me/joinchat/{CHANNEL_ID}")],
+        [InlineKeyboardButton("✅ Verify Tasks", callback_data="verify_tasks")],
+    ]
+
+def get_dashboard_buttons():
+    return [
+        [InlineKeyboardButton("📊 Dashboard", callback_data="dashboard")],
+        [InlineKeyboardButton("💰 Balance", callback_data="balance")],
+        [InlineKeyboardButton("🏆 Leaderboard", callback_data="leaderboard")],
+        [InlineKeyboardButton("💸 Withdraw", callback_data="withdraw")],
+        [InlineKeyboardButton("❓ Help", callback_data="help")],
+    ]
+
 # ---------------- COMMAND HANDLERS ----------------
 def start(update: Update, context: CallbackContext):
     user_id = update.effective_user.id
@@ -35,7 +62,7 @@ def start(update: Update, context: CallbackContext):
     if args:
         try:
             referrer_id = int(args[0])
-            if referrer_id != user_id:  # Avoid self-referral
+            if referrer_id != user_id:
                 give_referral_reward(referrer_id)
         except:
             pass
@@ -43,14 +70,9 @@ def start(update: Update, context: CallbackContext):
     if user_id not in users:
         users[user_id] = {"tasks_done": False, "balance": 0, "verified": False}
 
-    keyboard = [
-        [InlineKeyboardButton("1️⃣ Join Group", url=GROUP_LINK)],
-        [InlineKeyboardButton("2️⃣ Join Channel", url=CHANNEL_LINK)],
-        [InlineKeyboardButton("✅ Verify Tasks", callback_data="verify_tasks")],
-    ]
     update.message.reply_text(
-        "Complete the tasks below to start earning:",
-        reply_markup=InlineKeyboardMarkup(keyboard)
+        "Welcome! Complete the tasks below to start earning:",
+        reply_markup=InlineKeyboardMarkup(get_task_buttons())
     )
 
 # ---------------- BUTTON HANDLER ----------------
@@ -59,30 +81,28 @@ def button(update: Update, context: CallbackContext):
     user_id = query.from_user.id
     query.answer()
 
-    # ---------- VERIFY TASKS ----------
     if query.data == "verify_tasks":
-        users[user_id]["verified"] = True
-        users[user_id]["tasks_done"] = True
-        users[user_id]["balance"] += 5  # GH₵ reward for completing tasks
+        if check_membership(context.bot, user_id):
+            users[user_id]["verified"] = True
+            users[user_id]["tasks_done"] = True
+            users[user_id]["balance"] += 5  # GH₵ 5 reward
 
-        keyboard = [
-            [InlineKeyboardButton("📊 Dashboard", callback_data="dashboard")],
-            [InlineKeyboardButton("💰 Balance", callback_data="balance")],
-            [InlineKeyboardButton("🏆 Leaderboard", callback_data="leaderboard")],
-            [InlineKeyboardButton("💸 Withdraw", callback_data="withdraw")],
-            [InlineKeyboardButton("❓ Help", callback_data="help")],
-        ]
-        query.edit_message_text(
-            "✅ Tasks verified! You earned GH₵ 5. Welcome to your dashboard:",
-            reply_markup=InlineKeyboardMarkup(keyboard)
-        )
+            query.edit_message_text(
+                "✅ Tasks verified! You earned GH₵ 5. Welcome to your dashboard:",
+                reply_markup=InlineKeyboardMarkup(get_dashboard_buttons())
+            )
+        else:
+            query.answer("❌ You must join both the group and channel first!", show_alert=True)
 
-    # ---------- DASHBOARD BUTTONS ----------
     elif query.data in ["dashboard", "balance", "leaderboard", "withdraw", "help"]:
         handle_main_buttons(query, user_id, query.data)
 
 # ---------------- DASHBOARD LOGIC ----------------
 def handle_main_buttons(query, user_id, button):
+    if not users[user_id]["verified"]:
+        query.answer("❌ You must complete tasks first!", show_alert=True)
+        return
+
     if button == "dashboard":
         query.edit_message_text(
             f"📊 Dashboard\nBalance: GH₵ {users[user_id]['balance']}"
