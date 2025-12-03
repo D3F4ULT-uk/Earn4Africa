@@ -4,9 +4,9 @@ from telegram.ext import Updater, CommandHandler, CallbackQueryHandler, Callback
 
 # ---------------- BOT CONFIG ----------------
 BOT_TOKEN = "7364597136:AAGW3UNBLb6_8772TbOwzchYbY32zPicHEs"
-GROUP_LINK = "https://t.me/joinchat/abcd1234efgh"
-CHANNEL_LINK = "https://t.me/joinchat/wxyz5678ijkl"
-ADMIN_ID = 123456789  # Replace with your Telegram ID
+GROUP_LINK = "https://t.me/casharena001"
+CHANNEL_LINK = "https://t.me/memeareaboy"
+ADMIN_ID = 7692060825  # Replace with your Telegram ID
 MIN_WITHDRAW = 100
 
 # ---------------- LOGGING ----------------
