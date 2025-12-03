@@ -3,7 +3,9 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import Updater, CommandHandler, CallbackQueryHandler, CallbackContext, MessageHandler, Filters
 
 # ---------------- BOT CONFIG ----------------
-BOT_TOKEN = "7364597136:AAGW3UNBLb6_8772TbOwzchYbY32zPicHEs"
+import os
+BOT_TOKEN = os.getenv("7364597136:AAGW3UNBLb6_8772TbOwzchYbY32zPicHEs")
+
 
 # ✅ NUMERIC IDs (for verification)
 GROUP_ID_NUM = -1002942243543
